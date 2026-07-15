@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width">
+
+ <title>Modificar</title>
+
+ <script src="dompurify/purify.min.js"></script>
+ <script type="module" src="libclienteweb/manejaErrores.js"></script>
+
+</head>
+
+<body>
+
+ <form id="formulario">
+
+  <h1>Modificar</h1>
+
+  <p><a href="index.html">Cancelar</a></p>
+
+  <input name="id" type="hidden">
+
+  <p>
+   <label>
+    Nombre *
+    <input name="nombre" value="Cargando…">
+   </label>
+  </p>
+
+  <p>* Obligatorio</p>
+
+  <p>
+
+   <button type="submit">Guardar</button>
+
+   <button id="botonEliminar" type="button">
+    Eliminar
+   </button>
+
+  </p>
+
+ </form>
+
+ <script type="module">
+
+  import { descargaVista } from "./libclienteweb/descargaVista.js"
+  import {
+   configuraSubmitAccion
+  } from "./libclienteweb/configuraSubmitAccion.js"
+  import {
+   configuraAccionElimina
+  } from "./libclienteweb/configuraAccionElimina.js"
+
+  // Obtiene los parámetros de la página.
+  const params = new URLSearchParams(location.search)
+  descargaDatos()
+
+  async function descargaDatos() {
+   if (params.size > 0) {
+    await descargaVista("api/pasatiempo-vista-modifica.php?" + params)
+    configuraSubmitAccion(
+     "api/pasatiempo-modifica.php", formulario, "index.html"
+    )
+    configuraAccionElimina(
+     botonEliminar, "Confirma la eliminación", "api/pasatiempo-elimina.php",
+     formulario, "index.html"
+    )
+   }
+  }
+
+ </script>
+
+</body>
+
+</html>
