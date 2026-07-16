@@ -15,7 +15,15 @@ if (!function_exists('devuelveJson')) {
 
 $bd = Bd::conexion();
 $stmt = $bd->query(
- "SELECT PAS_ID, PAS_NOMBRE FROM PASATIEMPO ORDER BY PAS_NOMBRE"
+ "SELECT
+    PAS_ID,
+    PAS_NOMBRE,
+    PAS_EDAD,
+    PAS_SERIE,
+    PAS_COMIDA,
+    PAS_ARTISTA
+  FROM PASATIEMPO
+  ORDER BY PAS_NOMBRE"
 );
 $lista = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
@@ -25,10 +33,19 @@ foreach ($lista as $modelo) {
  $query = htmlentities(http_build_query(["id" => $id]));
  $urlModifica = "modifica.html?$query";
  $nombre = htmlentities($modelo["PAS_NOMBRE"]);
+ $edad = htmlentities($modelo["PAS_EDAD"]);
+ $serie = htmlentities($modelo["PAS_SERIE"]);
+ $comida = htmlentities($modelo["PAS_COMIDA"]);
+ $artista = htmlentities($modelo["PAS_ARTISTA"]);
+
  $render .=
   "<li>
     <p>
-     <a href='$urlModifica'>$nombre</a>
+     <a href='$urlModifica'>$nombre</a><br>
+     Edad: $edad<br>
+     Serie favorita: $serie<br>
+     Comida favorita: $comida<br>
+     Artista musical favorito: $artista
     </p>
    </li>";
 }
